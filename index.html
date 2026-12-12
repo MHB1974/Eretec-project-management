@@ -342,6 +342,9 @@
   @media (max-width: 800px) { .wk-dual { grid-template-columns: 1fr; } }
   .wk-ro-body { padding: 13px 15px; background: var(--panel); border: 1px solid var(--line); border-top: none; border-radius: 0 0 10px 10px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; min-height: 80px; }
   .wk-ro-empty { color: var(--text-mute); font-style: italic; }
+  .wk-dual textarea.wk-locked { background: var(--bg, #f1f1f1); opacity: .7; cursor: not-allowed; }
+  .wk-dual textarea.wk-locked:focus { border-color: var(--line); }
+  .wk-hint.wk-hint-lock { color: #d9534f; font-weight: 600; }
   .wk-save-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
   .wk-hint { font-size: 12px; color: var(--text-mute); }
   .wk-save-btn { font-size: 14px; font-weight: 700; color: #06231a; background: var(--accent); border: none; border-radius: 9px; padding: 11px 26px; cursor: pointer; font-family: var(--font-body); }
@@ -3861,6 +3864,22 @@
     const sunday = new Date(monday); sunday.setDate(monday.getDate() + 6);
     return `${monday.getMonth()+1}/${monday.getDate()}~${sunday.getMonth()+1}/${sunday.getDate()}`;
   }
+  // 누락 주 잠금: 이미 지난 주인데 작성 기록(문서)이 없으면 나중에 추가 불가
+  function isWeekLocked(docObj) {
+    if (!docObj || !docObj.week) return false;
+    const pastWeek = docObj.week < isoWeek(new Date());   // "YYYY-Www" 문자열 비교
+    const hasRecord = !!docObj.id || !!(docObj.content || "").trim();
+    return pastWeek && !hasRecord;
+  }
+  function applyWeekLock(ta, locked, normalPh) {
+    if (!ta) return;
+    if (!ta.dataset.ph) ta.dataset.ph = normalPh || ta.placeholder;
+    ta.readOnly = locked;
+    ta.classList.toggle("wk-locked", locked);
+    ta.placeholder = locked
+      ? "🔒 작성 기한이 지난 주입니다.\n해당 주에 주간업무를 작성하지 않아 나중에 추가할 수 없습니다."
+      : ta.dataset.ph;
+  }
   function isOwnWeek() { return !wkViewUid; }
   function targetUid() { return wkViewUid || CURRENT_USER?.uid; }
 
@@ -3946,6 +3965,16 @@
       editArea.style.display = "";
       $("wkInlineThis").value = wkDoc.content || "";
       $("wkInlineNext").value = wkDocNext ? (wkDocNext.content || "") : "";
+      const lockThis = isWeekLocked(wkDoc), lockNext = isWeekLocked(wkDocNext);
+      applyWeekLock($("wkInlineThis"), lockThis);
+      applyWeekLock($("wkInlineNext"), lockNext);
+      const hint = $("wkSaveHint");
+      if (hint) {
+        hint.textContent = (lockThis || lockNext)
+          ? "🔒 기한 내 작성하지 않은 주는 추가할 수 없습니다."
+          : "저장하면 주간업무 현황에 바로 반영됩니다.";
+        hint.classList.toggle("wk-hint-lock", lockThis || lockNext);
+      }
       $("wkSavedTag").style.display = "none";
     } else {
       // 타인 조회: 읽기 전용 (금주/차주 가로)
@@ -3969,6 +3998,7 @@
   // 인라인 저장
   // 한 주 문서 저장 헬퍼 (내용 비면 기존 문서 삭제)
   async function saveOneWeek(docObj, content) {
+    if (isWeekLocked(docObj)) return;   // 누락된 지난 주에는 새로 추가 불가
     docObj.content = content;
     if (DEMO_MODE) {
       const wk = docObj.week;
