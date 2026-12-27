@@ -2140,11 +2140,8 @@
     document.querySelectorAll(".admin-only").forEach(b => b.style.display = (role === "admin") ? "" : "none");
     fillOwnerSelect(ALL_MEMBERS);
 
-    // 주간업무 자동 이월: 이번주 기록이 없으면 지난주 미완료 항목을 복사
-    let myWeeklyFinal = myWeekly;
-    if (myWeekly && myWeekly.length === 0 && !configMissing()) {
-      myWeeklyFinal = await carryOverWeekly(user, now);
-    }
+    // 주간업무 자동 이월 기능 제거: 이번주를 작성하지 않으면 '미작성'으로 그대로 남김
+    const myWeeklyFinal = myWeekly;
 
     renderStats(projects);
     renderProjects(projects);
@@ -2158,25 +2155,6 @@
 
     // 알림 배지 계산
     await updateBadges(user, projects, notices, members, now, tripHistory);
-  }
-
-  /* ─── 주간업무 자동 이월 (텍스트: 지난주 내용 복사) ─── */
-  async function carryOverWeekly(user, now) {
-    try {
-      const prev = await safeGetDocs(query(collection(db, "weekly_plans"),
-        where("uid", "==", user.uid), where("week", "==", prevWeekStr(now))));
-      if (!prev || prev.length === 0) return [];
-      const prevText = weeklyText(prev[0]).trim();
-      if (!prevText) return [];
-      // 지난주 내용을 이번주로 복사 (머리말 표시)
-      const carried = `〔지난주에서 이어옴〕\n${prevText}`;
-      const thisWeek = isoWeek(now);
-      const ref = await addDoc(collection(db, "weekly_plans"), {
-        uid: user.uid, name: user.displayName || "", week: thisWeek,
-        content: carried, createdAt: serverTimestamp(), autoCarried: true
-      });
-      return [{ id: ref.id, uid: user.uid, week: thisWeek, content: carried }];
-    } catch (e) { console.warn("자동 이월 실패:", e.message); return []; }
   }
 
   /* ─── 알림 배지 ─── */
