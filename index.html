@@ -342,7 +342,7 @@
   @media (max-width: 800px) { .wk-dual { grid-template-columns: 1fr; } }
   .wk-ro-body { padding: 13px 15px; background: var(--panel); border: 1px solid var(--line); border-top: none; border-radius: 0 0 10px 10px; font-size: 14px; line-height: 1.7; white-space: pre-wrap; min-height: 80px; }
   .wk-ro-empty { color: var(--text-mute); font-style: italic; }
-  .wk-dual textarea.wk-locked { background: var(--bg, #f1f1f1); opacity: .7; cursor: not-allowed; }
+  .wk-dual textarea.wk-locked { background: var(--deep-2); color: var(--text-mute); opacity: .8; cursor: not-allowed; }
   .wk-dual textarea.wk-locked:focus { border-color: var(--line); }
   .wk-hint.wk-hint-lock { color: #d9534f; font-weight: 600; }
   .wk-save-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
@@ -553,6 +553,51 @@
   .tm-card { background: var(--deep-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 2px 12px rgba(0,0,0,0.28); }
 
   /* 통계 */
+  /* 연간 업무 요약 */
+  .ys-toolbar { display:flex; align-items:center; gap:10px; }
+  .ys-toolbar select { background: var(--panel); color: var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 12px; font-size:14px; font-weight:700; }
+  .ys-status { font-size:13px; color: var(--text-dim); margin-bottom:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .ys-chip { display:inline-block; padding:2px 9px; border-radius:6px; font-size:12px; font-weight:700; background: var(--panel); color: var(--text-dim); border:1px solid var(--line); }
+  .ys-chip.ok { background:#1f4d36; color:#57e09a; border-color:#2f6e4f; }
+  .ys-chip.mid { background:#4d3f12; color:#eab308; border-color:#6e5a1a; }
+  .ys-warn { color: var(--danger); }
+  .ys-regen { margin-left:auto; background: var(--panel); color: var(--text); border:1px solid var(--line); border-radius:8px; padding:6px 12px; font-size:12px; cursor:pointer; }
+  .ys-regen:hover { border-color: var(--accent); }
+  .ys-intro { max-width:560px; }
+  .ys-intro .st-sub { line-height:1.7; }
+  .ys-kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:18px; }
+  .ys-kpi { background: var(--panel); border:1px solid var(--line); border-radius:10px; padding:12px 14px; display:flex; flex-direction:column; gap:4px; }
+  .ys-kpi b { font-size:24px; font-weight:800; font-family: var(--font-display); }
+  .ys-kpi b small { font-size:13px; color: var(--text-dim); font-weight:600; }
+  .ys-kpi span { font-size:12px; color: var(--text-dim); }
+  .ys-row2 { display:grid; grid-template-columns: 1fr 1fr; gap:18px; margin-bottom:16px; }
+  .st-card h4 { font-size:12px; color: var(--text-dim); font-weight:700; margin:12px 0 8px; }
+  .ys-bars { display:flex; align-items:flex-end; gap:5px; height:130px; padding-top:16px; }
+  .ys-bar-col { flex:1; height:100%; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; position:relative; }
+  .ys-bar { width:100%; min-height:2px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); border-radius:4px 4px 0 0; }
+  .ys-bar-val { font-size:10px; color: var(--text-dim); margin-bottom:2px; }
+  .ys-bar-lbl { font-size:10px; color: var(--text-mute); margin-top:4px; }
+  .ys-kws { display:flex; flex-wrap:wrap; gap:6px 10px; align-items:baseline; }
+  .ys-kw { color: var(--text); font-weight:700; }
+  .ys-projs { display:flex; flex-wrap:wrap; gap:6px; }
+  .ys-projs .ys-st-late { border-color:#7a3a3a; }
+  .ys-projs .ys-st-done { opacity:.75; }
+  .ys-none { font-size:12px; color: var(--text-mute); }
+  .ys-mhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .ys-mname { font-size:15px; font-weight:800; }
+  .ys-mname small { font-size:12px; color: var(--text-dim); font-weight:600; }
+  .ys-rate { font-size:22px; font-weight:800; font-family: var(--font-display); }
+  .ys-line { font-size:13px; color: var(--text-dim); margin-bottom:4px; }
+  .ys-line b { color: var(--text); }
+  .ys-line b.ys-bad { color: var(--danger); }
+  .ys-det { margin-top:10px; font-size:12px; color: var(--text-dim); }
+  .ys-det summary { cursor:pointer; font-weight:700; }
+  .ys-det > div { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+  .ys-wk { background: var(--panel); border:1px solid var(--line); border-radius:6px; padding:2px 7px; }
+  .ys-mtab { width:100%; margin-top:8px; border-collapse:collapse; }
+  .ys-mtab td { padding:4px 6px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .ys-mtab td:first-child, .ys-mtab td:nth-child(2) { white-space:nowrap; color: var(--text-mute); }
+  @media (max-width: 900px) { .ys-kpis { grid-template-columns: 1fr 1fr; } .ys-row2 { grid-template-columns: 1fr; } }
   .st-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .st-card { background: var(--deep-2); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; box-shadow: 0 2px 12px rgba(0,0,0,0.28); }
   .st-card.wide { grid-column: 1 / -1; }
@@ -1074,6 +1119,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 16l4-5 3 3 5-7" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-txt">통계<span class="nav-desc">전체 프로젝트 분석</span></span>
         </button>
+        <button data-view="yearly">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 15h2M14 15h2M8 18h2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="nav-txt">연간 업무 요약<span class="nav-desc">1년 수행 업무 정리</span></span>
+        </button>
         <button data-view="tools">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6.3 6.3a1.4 1.4 0 0 0 2 2l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2-2 2.6-2.6z" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span class="nav-txt">유틸리티 도구<span class="nav-desc">설계 보조 도구 모음</span></span>
@@ -1329,6 +1378,15 @@
       <div id="statsBody"><div class="loading">불러오는 중…</div></div>
     </main>
 
+    <!-- 연간 업무 요약 -->
+    <main class="main view-panel" id="viewYearly" style="display:none;">
+      <div class="main-head">
+        <h1>연간 업무 요약</h1>
+        <div class="ys-toolbar"><select id="ysYearSel" aria-label="연도 선택"></select></div>
+      </div>
+      <div id="ysBody"><div class="loading">불러오는 중…</div></div>
+    </main>
+
     <!-- 건의 및 제안 -->
     <main class="main view-panel" id="viewSuggestion" style="display:none;">
       <div class="main-head">
@@ -1422,6 +1480,9 @@
 
           <h3 class="help-h3">📋 주간업무 작성</h3>
           <p class="help-p">이번 주에 할 업무를 적습니다. 같은 화면에서 <b>출장·외근·연차</b>도 등록할 수 있습니다. 종류와 기간(시작일~종료일), 내용을 입력하고 <b>'＋추가'</b>를 누른 뒤, 맨 위 <b>'저장'</b> 버튼을 누르면 업무 내용과 일정이 <b>한 번에 저장</b>됩니다. 화살표(‹ ›)로 다른 주를 볼 수 있습니다.</p>
+
+          <h3 class="help-h3">🗓️ 연간 업무 요약</h3>
+          <p class="help-p">팀 전체와 팀원별 1년 수행 업무(주간업무 작성률·누락 주, 많이 다룬 업무 키워드와 프로젝트, 출장/외근/연차 일수, 참여 프로젝트)를 정리해 보여줍니다. 해가 바뀌면 첫 접속 때 지난해 요약이 자동으로 생성됩니다. 진행 중인 해는 '지금 생성' 버튼으로 중간 요약을 볼 수 있습니다.</p>
 
           <h3 class="help-h3">📊 주간업무 현황</h3>
           <p class="help-p">팀원 모두의 주간업무를 모아서 봅니다.</p>
@@ -2155,7 +2216,346 @@
 
     // 알림 배지 계산
     await updateBadges(user, projects, notices, members, now, tripHistory);
+    ysAutoGenerate();   // 해가 바뀌었으면 지난해 연간 요약 자동 생성 (백그라운드)
   }
+
+  /* ─────────── 연간 업무 요약 (통계 + 키워드, 무료) ───────────
+     - 해가 바뀐 뒤 누가 처음 접속하든 지난해 요약을 자동 생성해 yearly_summaries/{연도}에 저장 (final)
+     - 진행 중인 해는 '지금 생성' 버튼으로 오늘 기준 요약을 만들 수 있음 (final=false)
+     - 팀 전체 공개 */
+  const YS_STOP = new Set(["및","등","건","관련","예정","진행","진행중","완료","업무","금주","차주","이번","다음","주간","내용","사항","대한","위한","통해","각종","기타","외","요청","준비","확인","계속","지속","오전","오후","작성","검토","대응","지원","처리","the","and","for"]);
+  const YS_JOSA = /(으로서|으로써|에서는|에서도|에게서|으로|에서|에게|까지|부터|하고|와의|과의|을|를|이|가|은|는|의|에|와|과|도|만|로)$/;
+  const YS_TRIP_TYPES = ["출장","외근","연차"];
+  const YS_STATUS_LABEL = { run:"진행중", wait:"대기", late:"지연", done:"완료" };
+  let YS_STATE = { years: [], year: null, snaps: {}, raw: null };
+
+  function ysWeekNo(wk) { return parseInt(String(wk || "").slice(6), 10) || 0; }
+  function ysWeeksInYear(y) { return ysWeekNo(isoWeek(new Date(y, 11, 28))); }
+  function ysWeekStr(y, n) { return `${y}-W${String(n).padStart(2, "0")}`; }
+  // ISO 주 → 그 주 목요일이 속한 달 (0~11)
+  function ysWeekMonth(wk) {
+    const y = +String(wk).slice(0, 4), n = ysWeekNo(wk);
+    const jan4 = new Date(y, 0, 4), d = jan4.getDay() || 7;
+    const thu = new Date(y, 0, 4 - (d - 1) + (n - 1) * 7 + 3);
+    return thu.getMonth();
+  }
+  function ysIsAuto(w) {
+    return !!w.autoCarried && weeklyText(w).trim().startsWith("〔지난주에서 이어옴〕");
+  }
+  function ysTokens(text) {
+    const out = [];
+    String(text || "").split(/\n/).forEach(line => {
+      if (line.includes("지난주에서 이어옴")) return;
+      line.replace(/[^\p{L}\p{N}\s\-]/gu, " ").split(/\s+/).forEach(t => {
+        t = t.replace(/^-+|-+$/g, "");
+        if (!t) return;
+        if (/^[가-힣]+$/.test(t) && t.length > 2) t = t.replace(YS_JOSA, "");
+        if (t.length < 2 || /^[\d\-]+$/.test(t)) return;
+        if (YS_STOP.has(t) || YS_STOP.has(t.toLowerCase())) return;
+        out.push(t);
+      });
+    });
+    return out;
+  }
+  function ysTopWords(texts, n) {
+    const cnt = new Map(), disp = new Map();
+    texts.forEach(tx => {
+      const seen = new Set();
+      ysTokens(tx).forEach(t => {
+        const k = t.toLowerCase();
+        if (seen.has(k)) return;          // 한 주에 여러 번 나와도 1회로 (주 단위 빈도)
+        seen.add(k);
+        cnt.set(k, (cnt.get(k) || 0) + 1);
+        if (!disp.has(k)) disp.set(k, t);
+      });
+    });
+    return [...cnt.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, c]) => [disp.get(k), c]);
+  }
+  function ysDate(d) { return toDateObj(d); }
+  function ysRoles(p, uid) {
+    const r = [];
+    const des = p.designers || (p.owner ? [p.owner] : []);
+    if (des.includes(uid)) r.push("설계");
+    if (p.sales === uid) r.push("영업");
+    if (p.fieldOwner === uid) r.push("현장");
+    return r;
+  }
+  function ysProjInYear(p, y0, y1) {
+    const s = ysDate(p.startDate), e = ysDate(p.dueDate);
+    if (!s && !e) return false;
+    return (!s || s <= y1) && (!e || e >= y0);
+  }
+  function ysTripDays(t, from, to) {
+    const s = ysDate(t.start); if (!s) return 0;
+    const e = ysDate(t.end) || s;
+    let n = 0;
+    const d = new Date(Math.max(s.setHours(0,0,0,0), from.getTime()));
+    const last = new Date(Math.min(new Date(e).setHours(0,0,0,0), to.getTime()));
+    for (; d <= last; d.setDate(d.getDate() + 1)) {
+      if (t.type === "연차" && (d.getDay() === 0 || d.getDay() === 6)) continue;  // 연차는 평일만
+      n++;
+    }
+    return n;
+  }
+
+  // 요약 데이터 계산 (렌더링·저장 공용)
+  function ysCompute(year, weekly, trips, projects, members) {
+    const now = new Date();
+    const curIsoYear = +isoWeek(now).slice(0, 4);
+    const final = year < curIsoYear;
+    const totalWeeks = ysWeeksInYear(year);
+    const lastWeekNo = final ? totalWeeks : Math.min(totalWeeks, ysWeekNo(isoWeek(now)) - 1);  // 진행 중인 해는 끝난 주까지만
+    const y0 = new Date(year, 0, 1), y1 = new Date(year, 11, 31);
+    const tripTo = final ? y1 : new Date(Math.min(y1.getTime(), new Date(now).setHours(0,0,0,0)));
+    const yw = (weekly || []).filter(w => +String(w.week || "").slice(0, 4) === year && weeklyText(w).trim());
+    const projY = (projects || []).filter(p => ysProjInYear(p, y0, y1));
+    const projMentions = (texts) => {
+      const res = [];
+      projY.forEach(p => {
+        const keys = [p.name, p.client].map(s => (s || "").trim()).filter(s => s.length >= 2);
+        if (!keys.length) return;
+        const c = texts.filter(tx => keys.some(k => tx.includes(k))).length;
+        if (c) res.push([p.name || p.client, c]);
+      });
+      return res.sort((a, b) => b[1] - a[1]).slice(0, 6);
+    };
+
+    const memList = (members || []).slice().sort((a, b) => (RANK_ORDER[a.rank] || 9) - (RANK_ORDER[b.rank] || 9));
+    const outMembers = memList.map(m => {
+      const uid = m.id || m.uid;
+      const isAdmin = m.role === "admin";
+      const mine = yw.filter(w => w.uid === uid);
+      const real = mine.filter(w => !ysIsAuto(w));
+      const autoWeeks = mine.filter(w => ysIsAuto(w)).map(w => w.week);
+      // 대상 주: 가입 주(또는 첫 기록 주)부터 집계 마지막 주까지
+      let startNo = 1;
+      const joined = ysDate(m.createdAt);
+      if (joined) {
+        if (joined > y1) startNo = totalWeeks + 1;
+        else if (joined >= y0 && +isoWeek(joined).slice(0, 4) === year) startNo = ysWeekNo(isoWeek(joined));
+      }
+      const firstRec = Math.min(...real.map(w => ysWeekNo(w.week)), 99);
+      startNo = Math.min(startNo, firstRec);
+      const writtenSet = new Set(real.map(w => w.week));
+      const expectedWeeks = [];
+      for (let n = startNo; n <= lastWeekNo; n++) expectedWeeks.push(ysWeekStr(year, n));
+      const written = expectedWeeks.filter(w => writtenSet.has(w)).length;
+      const missed = expectedWeeks.filter(w => !writtenSet.has(w));
+      const texts = real.map(w => weeklyText(w));
+      const tripsY = { 출장: 0, 외근: 0, 연차: 0 };
+      (trips || []).filter(t => t.uid === uid).forEach(t => {
+        const k = YS_TRIP_TYPES.includes(t.type) ? t.type : "출장";
+        tripsY[k] += ysTripDays(t, y0, tripTo);
+      });
+      const monthly = Array.from({ length: 12 }, (_, i) => {
+        const ws = real.filter(w => ysWeekMonth(w.week) === i);
+        return { weeks: ws.length, kw: ysTopWords(ws.map(w => weeklyText(w)), 3).map(x => x[0]) };
+      });
+      const projs = projY.map(p => ({ name: p.name || "(이름 없음)", client: p.client || "", status: effectiveStatus(p), roles: ysRoles(p, uid) }))
+                         .filter(p => p.roles.length);
+      return {
+        uid, name: m.name || m.email || "팀원", rank: m.rank || "", isAdmin,
+        written, expected: expectedWeeks.length, missed, autoWeeks,
+        rate: expectedWeeks.length ? Math.round(written / expectedWeeks.length * 100) : null,
+        trips: tripsY, projects: projs,
+        keywords: ysTopWords(texts, 12), topProjects: projMentions(texts), monthly
+      };
+    });
+
+    const writers = outMembers.filter(m => !m.isAdmin);
+    const allReal = yw.filter(w => !ysIsAuto(w) && writers.some(m => m.uid === w.uid));
+    const sum = (f) => writers.reduce((a, m) => a + f(m), 0);
+    const tripTot = { 출장: 0, 외근: 0, 연차: 0 };
+    outMembers.forEach(m => YS_TRIP_TYPES.forEach(k => tripTot[k] += m.trips[k]));
+    const team = {
+      memberCount: writers.length,
+      written: sum(m => m.written), expected: sum(m => m.expected),
+      autoCarried: sum(m => m.autoWeeks.length),
+      trips: tripTot,
+      monthly: Array.from({ length: 12 }, (_, i) => allReal.filter(w => ysWeekMonth(w.week) === i).length),
+      keywords: ysTopWords(allReal.map(w => weeklyText(w)), 24),
+      topProjects: projMentions(allReal.map(w => weeklyText(w))),
+      projects: projY.map(p => ({ name: p.name || "(이름 없음)", client: p.client || "", status: effectiveStatus(p),
+        start: fmtDate(p.startDate), due: fmtDate(p.dueDate),
+        startedIn: (ysDate(p.startDate) || new Date(0)).getFullYear() === year,
+        doneIn: effectiveStatus(p) === "done" && (ysDate(p.dueDate) || new Date(0)).getFullYear() === year }))
+        .sort((a, b) => (STATUS_SORT[a.status] ?? 9) - (STATUS_SORT[b.status] ?? 9))
+    };
+    team.rate = team.expected ? Math.round(team.written / team.expected * 100) : null;
+    return { year, final, lastWeekNo, totalWeeks, basis: now.getTime(), team, members: outMembers };
+  }
+
+  async function ysLoadRaw() {
+    if (DEMO_MODE || configMissing()) {
+      const weekly = [];
+      Object.entries(DEMO_WEEKLY || {}).forEach(([uid, tasks]) => weekly.push({ uid, week: isoWeek(new Date()), tasks }));
+      (MY_WEEKLY_CACHE || []).forEach(p => weekly.push(p));
+      const trips = [];
+      Object.entries(DEMO_TRIPS || {}).forEach(([uid, list]) => (list || []).forEach(t => trips.push({ uid, ...t })));
+      return { weekly, trips, projects: ALL_PROJECTS || [] };
+    }
+    await reloadProjects();
+    const [weekly, trips] = await Promise.all([
+      safeGetDocs(collection(db, "weekly_plans")),
+      safeGetDocs(collection(db, "trips")),
+    ]);
+    return { weekly: weekly || [], trips: trips || [], projects: ALL_PROJECTS || [] };
+  }
+  async function ysLoadSnap(year) {
+    if (DEMO_MODE || configMissing()) return null;
+    try {
+      const s = await getDoc(doc(db, "yearly_summaries", String(year)));
+      if (!s.exists()) return null;
+      const d = s.data();
+      return { ...d, data: JSON.parse(d.data || "null") };
+    } catch (e) { console.warn("연간 요약 조회 실패:", e.message); return null; }
+  }
+  async function ysSaveSnap(data) {
+    if (DEMO_MODE || configMissing()) return false;
+    try {
+      await setDoc(doc(db, "yearly_summaries", String(data.year)), {
+        year: data.year, final: data.final, data: JSON.stringify(data),
+        generatedAt: serverTimestamp(), generatedBy: CURRENT_USER?.displayName || ""
+      });
+      return true;
+    } catch (e) { console.warn("연간 요약 저장 실패:", e.message); return false; }
+  }
+
+  // 해가 바뀐 뒤 첫 접속 시 지난해 요약 자동 생성 (누가 접속하든 1회)
+  async function ysAutoGenerate() {
+    if (DEMO_MODE || configMissing()) return;
+    try {
+      const prev = +isoWeek(new Date()).slice(0, 4) - 1;
+      const snap = await ysLoadSnap(prev);
+      if (snap && snap.final) return;
+      const weekly = await safeGetDocs(query(collection(db, "weekly_plans"),
+        where("week", ">=", `${prev}-W00`), where("week", "<=", `${prev}-W99`)));
+      if (!weekly || !weekly.length) return;
+      const trips = await safeGetDocs(collection(db, "trips"));
+      const data = ysCompute(prev, weekly, trips || [], ALL_PROJECTS || [], approvedMembers());
+      if (await ysSaveSnap(data)) showToast(`📊 ${prev}년 연간 업무 요약이 생성되었습니다. '연간 업무 요약' 메뉴에서 확인하세요.`);
+    } catch (e) { console.warn("연간 요약 자동 생성 실패:", e.message); }
+  }
+
+  async function openYearlyView() {
+    const box = $("ysBody");
+    box.innerHTML = `<div class="loading">불러오는 중…</div>`;
+    YS_STATE.raw = await ysLoadRaw();
+    const curYear = +isoWeek(new Date()).slice(0, 4);
+    const years = new Set([curYear]);
+    YS_STATE.raw.weekly.forEach(w => { const y = +String(w.week || "").slice(0, 4); if (y > 2000 && y <= curYear) years.add(y); });
+    YS_STATE.years = [...years].sort((a, b) => b - a);
+    if (!YS_STATE.year || !years.has(YS_STATE.year)) {
+      const prevHas = YS_STATE.raw.weekly.some(w => +String(w.week || "").slice(0, 4) === curYear - 1);
+      YS_STATE.year = prevHas ? curYear - 1 : curYear;
+    }
+    $("ysYearSel").innerHTML = YS_STATE.years.map(y => `<option value="${y}" ${y === YS_STATE.year ? "selected" : ""}>${y}년</option>`).join("");
+    await ysShowYear(YS_STATE.year);
+  }
+
+  async function ysShowYear(year, opts = {}) {
+    YS_STATE.year = year;
+    const box = $("ysBody");
+    const curYear = +isoWeek(new Date()).slice(0, 4);
+    const isAdmin = CURRENT_ROLE === "admin";
+    box.innerHTML = `<div class="loading">집계 중…</div>`;
+    let snap = opts.forceRecompute ? null : await ysLoadSnap(year);
+    let data = snap?.data || null, savedOk = null;
+
+    if (!data && year < curYear) {
+      // 지난해인데 저장본이 없으면 지금 생성해서 저장 (자동 생성 보완)
+      data = ysCompute(year, YS_STATE.raw.weekly, YS_STATE.raw.trips, YS_STATE.raw.projects, approvedMembers());
+      savedOk = await ysSaveSnap(data);
+    } else if (opts.forceRecompute) {
+      data = ysCompute(year, YS_STATE.raw.weekly, YS_STATE.raw.trips, YS_STATE.raw.projects, approvedMembers());
+      savedOk = await ysSaveSnap(data);
+    }
+
+    if (!data) {
+      // 진행 중인 해: 생성 버튼 안내
+      box.innerHTML = `<div class="st-card ys-intro">
+        <h3>${year}년은 아직 진행 중입니다</h3>
+        <div class="st-sub">해가 바뀌면 첫 접속 때 ${year}년 연간 요약이 자동으로 생성·저장됩니다.<br>지금 버튼을 누르면 오늘(${fmtDate(new Date())}) 기준으로 중간 요약을 생성합니다.</div>
+        <button class="wk-save-btn" id="ysGenNow">${year}년 요약 지금 생성</button>
+      </div>`;
+      $("ysGenNow").addEventListener("click", () => ysShowYear(year, { forceRecompute: true }));
+      return;
+    }
+
+    const genAt = snap?.generatedAt ? fmtDate(snap.generatedAt) : fmtDate(new Date(data.basis));
+    const status = data.final
+      ? `<span class="ys-chip ok">최종 확정</span> ${genAt} 생성`
+      : `<span class="ys-chip mid">중간 집계</span> ${fmtDate(new Date(data.basis))} 기준 (W01~W${String(data.lastWeekNo).padStart(2,"0")})`;
+    const saveNote = savedOk === false ? ` · <span class="ys-warn">서버 저장 실패(보안 규칙 확인 필요) — 화면 표시만 됨</span>` : "";
+    const regen = (!data.final || isAdmin) ? `<button class="ys-regen" id="ysRegen">${data.final ? "다시 집계" : "오늘 기준으로 다시 생성"}</button>` : "";
+    box.innerHTML = `<div class="ys-status">${status}${snap?.generatedBy ? ` · ${esc(snap.generatedBy)}` : ""}${saveNote}${regen}</div>` + ysRenderHtml(data);
+    $("ysRegen")?.addEventListener("click", () => {
+      if (data.final && !confirm(`${year}년 확정 요약을 현재 데이터로 다시 집계할까요?\n(삭제된 팀원·수정된 기록이 반영됩니다)`)) return;
+      ysShowYear(year, { forceRecompute: true });
+    });
+  }
+
+  function ysKwHtml(list) {
+    if (!list || !list.length) return `<span class="ys-none">키워드 없음</span>`;
+    const max = list[0][1] || 1;
+    return list.map(([w, c]) => `<span class="ys-kw" style="font-size:${(12 + 6 * c / max).toFixed(1)}px;opacity:${(0.6 + 0.4 * c / max).toFixed(2)}" title="${c}주 언급">${esc(w)}</span>`).join("");
+  }
+  function ysRateColor(r) { return r == null ? "var(--text-mute)" : r >= 90 ? "#57e09a" : r >= 70 ? "#eab308" : "#ff7a7a"; }
+  function ysTripTxt(t) { return YS_TRIP_TYPES.map(k => `${k} <b>${t[k]}</b>일`).join(" · "); }
+  function ysMonthBars(arr, unit) {
+    const max = Math.max(1, ...arr);
+    return `<div class="ys-bars">${arr.map((v, i) => `<div class="ys-bar-col" title="${i+1}월 ${v}${unit}">
+      <div class="ys-bar-val">${v || ""}</div>
+      <div class="ys-bar" style="height:${(v / max) * 100}%"></div>
+      <div class="ys-bar-lbl">${i+1}</div></div>`).join("")}</div>`;
+  }
+
+  function ysRenderHtml(d) {
+    const t = d.team;
+    const pStarted = t.projects.filter(p => p.startedIn).length, pDone = t.projects.filter(p => p.doneIn).length;
+    const teamCard = `<div class="st-card wide">
+      <h3>설계팀 전체 · ${d.year}년</h3>
+      <div class="st-sub">팀원 ${t.memberCount}명 기준 (관리자 제외) · 자동 이월된 기록은 작성으로 세지 않음</div>
+      <div class="ys-kpis">
+        <div class="ys-kpi"><b style="color:${ysRateColor(t.rate)}">${t.rate ?? "-"}%</b><span>주간업무 작성률</span></div>
+        <div class="ys-kpi"><b>${t.written}<small>/${t.expected}</small></b><span>작성 주 (합계)</span></div>
+        <div class="ys-kpi"><b>${t.projects.length}</b><span>수행 프로젝트 (신규 ${pStarted} · 완료 ${pDone})</span></div>
+        <div class="ys-kpi"><b>${t.trips.출장}<small>일</small></b><span>출장 (외근 ${t.trips.외근} · 연차 ${t.trips.연차}일)</span></div>
+      </div>
+      <div class="ys-row2">
+        <div><h4>월별 주간업무 작성 건수</h4>${ysMonthBars(t.monthly, "건")}</div>
+        <div><h4>올해 많이 등장한 업무 키워드</h4><div class="ys-kws">${ysKwHtml(t.keywords)}</div>
+          ${t.topProjects.length ? `<h4 style="margin-top:14px">주간업무에 많이 언급된 프로젝트</h4><div class="ys-kws">${t.topProjects.map(([n,c]) => `<span class="st-proj-chip">${esc(n)} <em>${c}주</em></span>`).join("")}</div>` : ""}
+        </div>
+      </div>
+      <h4>수행 프로젝트</h4>
+      <div class="ys-projs">${t.projects.map(p => `<span class="st-proj-chip ys-st-${p.status}" title="${esc(p.start)} ~ ${esc(p.due)}">${esc(p.name)}${p.client ? ` <em>${esc(p.client)}</em>` : ""} · ${YS_STATUS_LABEL[p.status] || ""}</span>`).join("") || `<span class="ys-none">해당 연도 프로젝트 없음</span>`}</div>
+    </div>`;
+
+    const memCards = d.members.map(m => {
+      const head = `<div class="ys-mhead"><span class="ys-mname">${esc(m.name)} <small>${esc(m.rank)}</small></span>
+        ${m.isAdmin ? `<span class="ys-chip">관리자</span>` : `<span class="ys-rate" style="color:${ysRateColor(m.rate)}">${m.rate ?? "-"}%</span>`}</div>`;
+      const weekLine = m.isAdmin ? `<div class="ys-line">주간업무 작성 대상 아님</div>` :
+        `<div class="ys-line">작성 <b>${m.written}</b> / ${m.expected}주 · 누락 <b class="${m.missed.length ? "ys-bad" : ""}">${m.missed.length}</b>주${m.autoWeeks.length ? ` · 자동이월 ${m.autoWeeks.length}주` : ""}</div>`;
+      const missed = (!m.isAdmin && m.missed.length) ? `<details class="ys-det"><summary>누락한 주 보기</summary><div>${m.missed.map(w => `<span class="ys-wk">${w.slice(5)} (${weekRangeShort(ysMondayOf(w))})</span>`).join("")}</div></details>` : "";
+      const months = m.isAdmin ? "" : `<details class="ys-det"><summary>월별 주요 업무</summary><table class="ys-mtab">${m.monthly.map((x, i) => x.weeks ? `<tr><td>${i+1}월</td><td>${x.weeks}주</td><td>${x.kw.map(esc).join(", ") || "-"}</td></tr>` : "").join("") || `<tr><td>기록 없음</td></tr>`}</table></details>`;
+      return `<div class="st-card ys-mcard">${head}${weekLine}
+        <div class="ys-line">${ysTripTxt(m.trips)}</div>
+        ${m.isAdmin ? "" : `<h4>업무 키워드</h4><div class="ys-kws">${ysKwHtml(m.keywords)}</div>`}
+        ${m.topProjects.length ? `<h4>많이 다룬 프로젝트</h4><div class="ys-kws">${m.topProjects.map(([n,c]) => `<span class="st-proj-chip">${esc(n)} <em>${c}주</em></span>`).join("")}</div>` : ""}
+        <h4>참여 프로젝트 (${m.projects.length})</h4>
+        <div class="ys-projs">${m.projects.map(p => `<span class="st-proj-chip">${esc(p.name)} <em>${p.roles.join("·")}</em></span>`).join("") || `<span class="ys-none">없음</span>`}</div>
+        ${months}${missed}
+      </div>`;
+    }).join("");
+    return `<div class="st-grid">${teamCard}${memCards}</div>`;
+  }
+  function ysMondayOf(wk) {
+    const y = +String(wk).slice(0, 4), n = ysWeekNo(wk);
+    const jan4 = new Date(y, 0, 4), d = jan4.getDay() || 7;
+    return new Date(y, 0, 4 - (d - 1) + (n - 1) * 7);
+  }
+  $("ysYearSel")?.addEventListener("change", (e) => ysShowYear(+e.target.value));
 
   /* ─── 알림 배지 ─── */
   // 토스트 알림 (중복 방지)
@@ -2973,6 +3373,7 @@
                 : view === "projectboard" ? $("viewProjectBoard")
                 : view === "members" ? $("viewMembers")
                 : view === "stats" ? $("viewStats")
+                : view === "yearly" ? $("viewYearly")
                 : view === "suggestion" ? $("viewSuggestion")
                 : view === "help" ? $("viewHelp")
                 : view === "tools" ? $("viewTools")
@@ -3009,6 +3410,7 @@
     else if (view === "projectboard") openProjectBoard();
     else if (view === "members") openMembersView();
     else if (view === "stats") openStatsView();
+    else if (view === "yearly") openYearlyView();
     else if (view === "suggestion") openSuggestionView();
     closeDrawer();
   });
@@ -3038,7 +3440,7 @@
         if (boardBtn) boardBtn.click();
         return;
       }
-      if (v === "home" || v === "calendar" || v === "notice" || v === "weekly" || v === "weeklyboard" || v === "project" || v === "projectboard" || v === "members" || v === "stats" || v === "suggestion" || v === "help" || v === "tools") {
+      if (v === "home" || v === "calendar" || v === "notice" || v === "weekly" || v === "weeklyboard" || v === "project" || v === "projectboard" || v === "members" || v === "stats" || v === "yearly" || v === "suggestion" || v === "help" || v === "tools") {
         document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b === btn));
         showView(v);
         if (v === "calendar") setCalScope(calScope);
@@ -3049,6 +3451,7 @@
         if (v === "projectboard") openProjectBoard();
         if (v === "members") openMembersView();
         if (v === "stats") openStatsView();
+        if (v === "yearly") openYearlyView();
         if (v === "suggestion") openSuggestionView();
         closeDrawer();
         return;
